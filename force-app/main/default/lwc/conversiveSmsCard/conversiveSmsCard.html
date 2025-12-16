@@ -1,0 +1,200 @@
+<template>
+    <lightning-card>
+        <!-- Custom Header with Image Icon -->
+        <div slot="title" class="custom-card-header">
+            <div class="slds-media slds-media_center">
+                <div class="slds-media__figure">
+                    <!-- Custom Image Icon -->
+                    <template if:false={showFallbackIcon}>
+                        <img 
+                            src="https://cdn.prod.website-files.com/677d2ef937f213e4da8a1698/677d4b2accc75878ad03e8c7_151_Layer%25201.png"
+                            alt="Conversive SMS"
+                            class="custom-sms-icon"
+                            onload={handleImageLoad}
+                            onerror={handleImageError}
+                        />
+                    </template>
+                    
+                    <!-- Fallback icon if image fails to load -->
+                    <template if:true={showFallbackIcon}>
+                        <lightning-icon 
+                            icon-name="utility:sms" 
+                            alternative-text="SMS" 
+                            size="small"
+                            class="fallback-icon">
+                        </lightning-icon>
+                    </template>
+                </div>
+                <div class="slds-media__body">
+                    <h2 class="slds-card__header-title slds-text-heading_small">
+                        {cardTitle}
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            
+            <!-- Input Mode Selection -->
+            <div class="slds-form-element slds-m-bottom_medium">
+                <label class="slds-form-element__label" for="input-mode">
+                    <strong>Choose Recipient</strong>
+                </label>
+                <lightning-radio-group
+                    name="inputMode"
+                    options={inputModeOptions}
+                    value={selectedInputMode}
+                    onchange={handleInputModeChange}
+                    type="radio">
+                </lightning-radio-group>
+            </div>
+
+            <!-- Current Contact Mode (when on Contact record page) -->
+            <template if:true={isCurrentContactMode}>
+                <div class="slds-form-element slds-m-bottom_medium">
+                    <div class="current-contact-card">
+                        <div class="slds-box slds-theme_shade slds-m-bottom_small">
+                            <div class="slds-grid slds-gutters">
+                                <div class="slds-col slds-size_1-of-1">
+                                    <div class="slds-media">
+                                        <div class="slds-media__figure">
+                                            <lightning-icon 
+                                                icon-name="standard:contact" 
+                                                alternative-text="Contact" 
+                                                size="medium">
+                                            </lightning-icon>
+                                        </div>
+                                        <div class="slds-media__body">
+                                            <h4 class="slds-text-heading_small slds-m-bottom_x-small">
+                                                {currentContactData.Name}
+                                            </h4>
+                                            <p class="slds-text-body_small slds-text-color_weak">
+                                                <lightning-icon 
+                                                    icon-name="utility:phone" 
+                                                    size="x-small" 
+                                                    class="slds-m-right_x-small">
+                                                </lightning-icon>
+                                                {currentContactPhone}
+                                            </p>
+                                            <p class="slds-text-body_small slds-text-color_weak">
+                                                <lightning-icon 
+                                                    icon-name="utility:email" 
+                                                    size="x-small" 
+                                                    class="slds-m-right_x-small">
+                                                </lightning-icon>
+                                                {currentContactEmail}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slds-text-align_center">
+                            <lightning-badge 
+                                label="Current Contact" 
+                                variant="success">
+                            </lightning-badge>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Contact Picker Mode -->
+            <template if:true={isContactMode}>
+                <div class="slds-form-element slds-m-bottom_medium">
+                    <lightning-record-picker
+                        label="Select Contact"
+                        placeholder="Search for a contact..."
+                        object-api-name="Contact"
+                        onchange={handleContactSelect}
+                        value={selectedContactId}
+                        required>
+                    </lightning-record-picker>
+                    
+                    <template if:true={contactName}>
+                        <div class="slds-m-top_x-small">
+                            <lightning-badge label={contactName} variant="lightest">
+                            </lightning-badge>
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+            <!-- Phone Number Input Mode -->
+            <template if:true={isPhoneMode}>
+                <div class="slds-form-element slds-m-bottom_medium">
+                    <lightning-input
+                        type="tel"
+                        label="Phone Number"
+                        placeholder="+1234567890"
+                        value={phoneNumber}
+                        onchange={handlePhoneChange}
+                        required>
+                    </lightning-input>
+                    <div class="slds-form-element__help">
+                        Enter phone number with country code (e.g., +1234567890)
+                    </div>
+                </div>
+            </template>
+
+            <!-- Message Input -->
+            <div class="slds-form-element slds-m-bottom_medium">
+                <lightning-textarea
+                    label="Message"
+                    placeholder="Enter your SMS message here..."
+                    value={message}
+                    onchange={handleMessageChange}
+                    max-length="160"
+                    required>
+                </lightning-textarea>
+                <div class="slds-form-element__help">
+                    Maximum 160 characters for SMS
+                </div>
+            </div>
+
+            <!-- Message Counter -->
+            <template if:true={message}>
+                <div class="slds-m-bottom_medium">
+                    <div class="message-counter">
+                        <span class="slds-text-color_weak">
+                            Characters: {message.length}/160
+                        </span>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Action Buttons -->
+            <div class="slds-form-element">
+                <div class="slds-button-group" role="group">
+                    <lightning-button
+                        variant="brand"
+                        label="Send SMS"
+                        onclick={handleSendSMS}
+                        disabled={isSendDisabled}
+                        class="slds-m-right_x-small">
+                    </lightning-button>
+                    
+                    <lightning-button
+                        variant="neutral"
+                        label="Clear"
+                        onclick={handleClear}>
+                    </lightning-button>
+                </div>
+            </div>
+
+            <!-- Loading Spinner -->
+            <template if:true={isLoading}>
+                <div class="slds-is-relative slds-m-top_medium">
+                    <lightning-spinner
+                        alternative-text="Sending SMS..."
+                        size="medium">
+                    </lightning-spinner>
+                    <div class="slds-align_absolute-center slds-m-top_large">
+                        <span class="slds-text-color_weak">Sending SMS...</span>
+                    </div>
+                </div>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

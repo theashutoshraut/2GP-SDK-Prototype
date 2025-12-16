@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Permission set for Conversive SDK access and usage</description>
+    <label>Conversive SDK Access</label>
+    
+    <!-- Custom Object Permissions -->
+    <objectPermissions>
+        <allowCreate>true</allowCreate>
+        <allowDelete>false</allowDelete>
+        <allowEdit>true</allowEdit>
+        <allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords>
+        <object>Conversive_Consent__c</object>
+        <viewAllRecords>true</viewAllRecords>
+    </objectPermissions>
+    
+    <objectPermissions>
+        <allowCreate>true</allowCreate>
+        <allowDelete>false</allowDelete>
+        <allowEdit>false</allowEdit>
+        <allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords>
+        <object>Conversive_Log__c</object>
+        <viewAllRecords>true</viewAllRecords>
+    </objectPermissions>
+    
+    <!-- Field Permissions for Conversive_Consent__c -->
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Conversive_Consent__c.Contact__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Conversive_Consent__c.SMS_Consent__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    
+ 
+    
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Conversive_Consent__c.Expiry_Date__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    
+    <!-- Field Permissions for Conversive_Log__c -->
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Conversive_Log__c.Level__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Conversive_Log__c.Message__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    
+  
+    
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Conversive_Log__c.User__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    
+    <!-- Apex Class Permissions -->
+    <classAccesses>
+        <apexClass>ConversiveSDK</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    
+    <classAccesses>
+        <apexClass>ConversiveAuthService</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    
+    <classAccesses>
+        <apexClass>ConversiveSMSService</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    
+    <classAccesses>
+        <apexClass>ConversiveResponse</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    
+    <classAccesses>
+        <apexClass>ConversiveLogger</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    
+    <classAccesses>
+        <apexClass>ConversiveSDKUsageExample</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    
+ 
+    <!-- User Permissions -->
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>ApiEnabled</name>
+    </userPermissions>
+
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>ViewRoles</name>
+    </userPermissions>
+    
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>ViewSetup</name>
+    </userPermissions>
+    
+    
+</PermissionSet>

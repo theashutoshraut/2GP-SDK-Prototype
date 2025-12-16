@@ -1,0 +1,218 @@
+/* Custom Card Header Styles */
+.custom-card-header {
+    padding: 1rem 1.5rem 0.5rem 1.5rem;
+    border-bottom: 1px solid #e5e5e5;
+    background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+}
+
+.custom-card-header .slds-media {
+    align-items: center;
+}
+
+.custom-card-header .slds-media__figure {
+    margin-right: 0.75rem;
+}
+
+.custom-card-header .slds-media__body h2 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #181818;
+}
+
+/* Custom SMS Icon Styles */
+.custom-sms-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 4px;
+    object-fit: contain;
+    background-color: transparent;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.custom-sms-icon:hover {
+    transform: scale(1.05);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Fallback icon styles */
+.fallback-icon {
+    width: 28px;
+    height: 28px;
+}
+
+/* Enhanced card styling */
+lightning-card {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #e5e5e5;
+}
+
+/* Message counter */
+.message-counter {
+    text-align: right;
+    font-size: 0.8125rem;
+}
+
+.message-counter .slds-text-color_weak {
+    font-style: italic;
+}
+
+/* Current Contact Card Styling */
+.current-contact-card {
+    margin-bottom: 1rem;
+}
+
+.current-contact-card .slds-box {
+    border-left: 4px solid #1589ee;
+    background-color: #f3f9ff;
+}
+
+.current-contact-card .slds-media__body h4 {
+    font-weight: bold;
+    color: #181818;
+}
+
+.current-contact-card .slds-text-color_weak {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.25rem;
+}
+
+.current-contact-card lightning-icon {
+    margin-right: 0.5rem;
+}
+
+/* Badge styling for current contact */
+.current-contact-card lightning-badge {
+    font-size: 0.75rem;
+}
+
+/* Form element spacing */
+.slds-form-element {
+    margin-bottom: 1rem;
+}
+
+/* Button group styling */
+.slds-button-group {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+/* Loading state */
+.slds-is-relative .slds-spinner {
+    z-index: 10;
+}
+
+/* Badge styling for selected contact */
+lightning-badge {
+    display: inline-block;
+}
+
+/* Contact info layout */
+.slds-media {
+    align-items: flex-start;
+}
+
+.slds-media__figure {
+    margin-right: 0.75rem;
+}
+
+.slds-media__body {
+    flex: 1;
+}
+
+/* Success badge styling */
+lightning-badge[variant="success"] {
+    background-color: #04844b;
+    color: white;
+}
+
+/* Character counter styling */
+.message-counter span {
+    font-size: 0.75rem;
+    color: #706e6b;
+}
+
+/* Disabled state */
+lightning-button[disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .custom-card-header {
+        padding: 0.75rem 1rem 0.5rem 1rem;
+    }
+    
+    .custom-card-header .slds-media__figure {
+        margin-right: 0.5rem;
+    }
+    
+    .custom-sms-icon {
+        width: 24px;
+        height: 24px;
+    }
+    
+    .fallback-icon {
+        width: 24px;
+        height: 24px;
+    }
+    
+    .custom-card-header .slds-media__body h2 {
+        font-size: 0.9rem;
+    }
+    
+    .slds-button-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .slds-button-group lightning-button {
+        margin-bottom: 0.5rem;
+        margin-right: 0;
+        width: 100%;
+    }
+    
+    .current-contact-card .slds-media {
+        display: block;
+    }
+    
+    .current-contact-card .slds-media__figure {
+        margin-bottom: 0.5rem;
+        text-align: center;
+    }
+}
+
+/* Enhanced focus states */
+lightning-input:focus-within,
+lightning-textarea:focus-within,
+lightning-record-picker:focus-within {
+    box-shadow: 0 0 0 2px #1589ee;
+    border-radius: 4px;
+}
+
+/* Accessibility improvements */
+.custom-sms-icon:focus {
+    outline: 2px solid #1589ee;
+    outline-offset: 2px;
+}
+
+/* Spacing adjustments for mobile */
+@media (max-width: 480px) {
+    .slds-p-horizontal_medium {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    
+    .current-contact-card .slds-box {
+        padding: 0.75rem;
+    }
+    
+    .custom-card-header {
+        padding: 0.5rem 0.75rem 0.25rem 0.75rem;
+    }
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject>
+    <customSettingsType>Hierarchy</customSettingsType>
+    <fullName>Conversive_Settings__c</fullName>
+    <description>Custom Setting for settings</description>
+    <label>Conversive Settings</label>
+  </CustomObject>
