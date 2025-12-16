@@ -1,0 +1,19 @@
+{
+  "packageDirectories": [
+    {
+      "versionName": "ver 0.1",
+      "versionNumber": "0.1.0.NEXT",
+      "path": "./force-app",
+      "package": "ConversiveSDK",
+      "versionDescription": "Salesforce SDK for Conversive messaging platform"
+    }
+  ],
+  "name": "ConversiveSDK",
+  "namespace": "",
+  "sfdcLoginUrl": "https://login.salesforce.com",
+  "sourceApiVersion": "60.0",
+  "packageAliases": {
+    "ConversiveSDK": "0Hoal0000002fNFCAY",
+    "ConversiveSDK@0.1.0-1": "04tal000002rn4fAAA"
+  }
+}
